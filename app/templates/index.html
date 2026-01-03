@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}AI Customer Assistant – Angebot{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>KI‑Chatbot für Ihr Unternehmen</h1>
+    <p class="lead">
+      Für <strong>500 €</strong> Einrichtung und nur <strong>30 €/Monat</strong> erhalten Sie einen Chatbot,
+      der Ihr Unternehmen versteht, professionell mit Kunden kommuniziert und sie zur Anfrage / zum Kauf führt.
+    </p>
+
+    <div class="card">
+      <h2>So funktioniert’s</h2>
+      <ol>
+        <li>Wir sammeln Informationen über Ihr Unternehmen (öffentlich verfügbar, z. B. Website).</li>
+        <li>Ich erstelle eine Instruction (Wissens‑/Ton‑/Regelwerk) – nur ich kann diese ändern.</li>
+        <li>Der Assistent beantwortet Fragen im Website‑Widget und in Instagram Direct.</li>
+        <li>Kostenloser Test: Sie bekommen einen Link und sehen echte Beispiel‑Antworten.</li>
+      </ol>
+    </div>
+
+    <div class="cta-row">
+      <a class="button" href="mailto:{{ email_contact }}">Kostenlosen Test anfragen</a>
+    </div>
+  </section>
+
+  <div id="chat-widget" class="chat-widget" aria-live="polite"></div>
+{% endblock %}

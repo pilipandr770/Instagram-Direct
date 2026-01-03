@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<body>
+<h2>Admin</h2>
+<form method="post" action="/admin/logout">
+	<button type="submit">Logout</button>
+</form>
+
+{% if message %}<p style="color:green">{{ message }}</p>{% endif %}
+{% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+
+<h3>Instruction</h3>
+<form method="post">
+	<input type="hidden" name="action" value="save_instruction" />
+	<textarea name="instruction" rows="12" cols="80">{{ instruction }}</textarea><br>
+	<button type="submit">Speichern</button>
+</form>
+
+<h3>Instagram Direct</h3>
+<p>Status: <strong>{{ 'aktiv' if ig_active else 'inaktiv' }}</strong></p>
+<p>Worker: <strong>{{ 'AN' if ig_worker_enabled else 'AUS' }}</strong> (Poll: {{ ig_poll_seconds }}s)</p>
+
+<div style="margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+	<div><strong>Diagnose</strong></div>
+	<div>Status: {{ ig_diag.get('instagram_worker_status','') }}</div>
+	<div>Last tick: {{ ig_diag.get('instagram_worker_last_tick','') }}</div>
+	<div>Last reply: {{ ig_diag.get('instagram_worker_last_reply','') }}</div>
+	<div>Last error: {{ ig_diag.get('instagram_worker_last_error','') }}</div>
+</div>
+
+<h4>Verbinden (Login)</h4>
+<form method="post">
+	<input type="hidden" name="action" value="instagram_login" />
+	<label>Benutzername<br><input type="text" name="ig_username" value="{{ ig_username }}" /></label><br>
+	<label>Passwort<br><input type="password" name="ig_password" /></label><br>
+	<button type="submit">Verbinden</button>
+</form>
+
+<h4>Oder: Session JSON hochladen</h4>
+<form method="post" enctype="multipart/form-data">
+	<input type="hidden" name="action" value="instagram_upload_session" />
+	<label>Benutzername (optional)<br><input type="text" name="ig_username" value="{{ ig_username }}" /></label><br>
+	<input type="file" name="ig_session_json" accept="application/json" /><br>
+	<button type="submit">Session speichern</button>
+</form>
+
+<form method="post">
+	<input type="hidden" name="action" value="instagram_disable" />
+	<button type="submit">Instagram deaktivieren</button>
+</form>
+</body>
+</html>
+

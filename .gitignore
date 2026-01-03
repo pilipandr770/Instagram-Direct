@@ -1,0 +1,41 @@
+# Secrets / env
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Local databases
+local.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Instagram session exports
+instagram_session.json
+ig_session.json
+*instagram*session*.json
+
+# Logs
+*.log
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+.vscode/

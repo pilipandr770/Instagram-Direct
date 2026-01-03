@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}AI Customer Assistant{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">AI Customer Assistant</div>
+      <a class="instagram-link" href="{{ instagram_profile_url or 'https://www.instagram.com/' }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" role="img" aria-hidden="true">
+          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-2.4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" fill="currentColor" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="{{ url_for('datenschutz') }}">Datenschutz</a>
+      <a href="{{ url_for('agb') }}">AGB</a>
+      <a href="{{ url_for('impressum') }}">Impressum</a>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='chat_widget.js') }}"></script>
+</body>
+</html>
